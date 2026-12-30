@@ -1,0 +1,175 @@
+.container {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top right, rgba(196, 71, 32, 0.08), transparent 48%),
+    linear-gradient(180deg, #FAF6F0 0%, #EFE5D6 100%);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+.main {
+  width: 100%;
+  max-width: 460px;
+}
+
+.ticketCard {
+  background-color: #FFFCF7;
+  border: 1px solid #DFD3BF;
+  border-top: 5px solid var(--olive);
+  border-radius: 18px;
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.ticketTop {
+  padding: 24px 20px 18px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.checkSeal {
+  width: 54px;
+  height: 54px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #3F6A34 0%, #2E5025 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  font-weight: 700;
+  box-shadow: 0 8px 18px rgba(63, 106, 52, 0.25);
+}
+
+.statusPill {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--amber);
+  background-color: var(--amber-soft);
+  border: 1px solid rgba(180, 83, 9, 0.25);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.title {
+  font-family: var(--font-display), "Fraunces", serif;
+  font-weight: 700;
+  font-size: 22px;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+/* Kesikli Koparma Çizgisi */
+.perforation {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 20px;
+}
+
+.dashedLine {
+  width: 100%;
+  border-top: 1.5px dashed #D3C3AA;
+}
+
+.notchLeft,
+.notchRight {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background-color: #F4ECE0;
+  border: 1px solid #DFD3BF;
+}
+
+.notchLeft {
+  left: -9px;
+}
+
+.notchRight {
+  right: -9px;
+}
+
+.ticketBottom {
+  padding: 16px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.summaryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+}
+
+.summaryBox {
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 9px 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.summaryLabel {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.summaryValue {
+  font-family: var(--font-mono), monospace;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.primaryBtn {
+  background: linear-gradient(135deg, var(--ember) 0%, var(--ember-dark) 100%);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 10px 18px;
+  border-radius: 10px;
+  box-shadow: var(--shadow-ember);
+}
+
+.secondaryBtn {
+  background-color: var(--bg-surface-soft);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 9px 16px;
+  border-radius: 10px;
+}

@@ -1,0 +1,75 @@
+@import "../page.module.css";
+
+.header {
+  background-color: rgba(255, 255, 255, 0.92);
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.eyebrowBadge {
+  background-color: var(--copper-soft);
+  color: var(--copper);
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 4px 11px;
+  border: 1px solid rgba(168, 111, 40, 0.25);
+  border-radius: 999px;
+}
+
+.heroSlider {
+  position: relative;
+  width: 100%;
+  height: 185px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-md);
+}
+
+.heroOverlay {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: linear-gradient(180deg, rgba(31, 26, 22, 0.12) 0%, rgba(31, 26, 22, 0.72) 100%);
+  color: #ffffff;
+}
+
+.heroOverlay .heroTitle {
+  color: #ffffff;
+}
+
+.heroOverlay .heroSubtitle {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.reservationCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  align-self: flex-start;
+  margin-top: 8px;
+  padding: 11px 18px;
+  background: linear-gradient(135deg, var(--ember) 0%, var(--ember-dark) 100%);
+  border-radius: 10px;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: var(--shadow-ember);
+}

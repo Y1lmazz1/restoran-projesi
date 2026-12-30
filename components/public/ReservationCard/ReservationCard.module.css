@@ -1,0 +1,231 @@
+.card {
+  background:
+    radial-gradient(circle at top right, rgba(168, 111, 40, 0.06), transparent 45%),
+    #FFFCF7;
+  border: 1px solid #DFD3BF;
+  border-top: 4px solid var(--ember);
+  border-radius: 18px;
+  padding: 20px 16px;
+  box-shadow: var(--shadow-md);
+}
+
+@media (min-width: 640px) {
+  .card {
+    padding: 24px 24px;
+  }
+}
+
+.cardHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px dashed #D6C5AA;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--copper);
+  margin-bottom: 4px;
+}
+
+.title {
+  font-family: var(--font-display), "Fraunces", serif;
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.subtitle {
+  margin: 4px 0 0 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.fullPageLink {
+  background-color: var(--bg-surface-soft);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-strong);
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 7px 11px;
+  border-radius: 9px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.groupLabel {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.chip {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.chipActive {
+  background: linear-gradient(135deg, var(--ember) 0%, var(--ember-dark) 100%);
+  color: #ffffff;
+  border-color: var(--ember);
+  box-shadow: var(--shadow-ember);
+}
+
+.noteChip {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px dashed var(--copper);
+  background-color: var(--copper-soft);
+  color: var(--copper);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.compactInput {
+  padding: 6px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: var(--font-mono), monospace;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.guestInput {
+  width: 72px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: var(--font-mono), monospace;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.twoCol {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 620px) {
+  .twoCol {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.fieldLabel {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.input,
+.textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 13.5px;
+  outline: none;
+}
+
+.input:focus,
+.textarea:focus,
+.compactInput:focus,
+.guestInput:focus {
+  border-color: var(--ember);
+  box-shadow: 0 0 0 3px rgba(196, 71, 32, 0.14);
+}
+
+.errorBox {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background-color: var(--danger-soft);
+  color: var(--danger);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.submitBar {
+  margin-top: 4px;
+  padding-top: 14px;
+  border-top: 1px dashed #D6C5AA;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.liveSummary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.summaryBadge {
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary);
+  background-color: var(--bg-surface-soft);
+  border: 1px solid var(--border-subtle);
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+.submitBtn {
+  background: linear-gradient(135deg, var(--ember) 0%, var(--ember-dark) 100%);
+  color: #ffffff;
+  border: 1px solid var(--ember);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 11px 20px;
+  border-radius: 10px;
+  box-shadow: var(--shadow-ember);
+}

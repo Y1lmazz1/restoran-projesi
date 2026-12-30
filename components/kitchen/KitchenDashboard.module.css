@@ -1,0 +1,1088 @@
+.container {
+  --is: #FAF6F0;
+  --kagit: #1F1A16;
+  --kagit-dim: #5E5246;
+  --duman: #FFFFFF;
+  --duman-2: #F3ECE1;
+  --hairline: #E6DDD0;
+  --bakir: #A86F28;
+  --kor: #C44720;
+  --kor-red: #B91C1C;
+  --success: #3F6A34;
+  --warning: #B45309;
+  --info: #1D4ED8;
+
+  padding: 16px;
+  background:
+    radial-gradient(circle at top right, rgba(196, 71, 32, 0.06), transparent 45%),
+    linear-gradient(180deg, #FAF6F0 0%, #F4ECE0 100%);
+  color: var(--kagit);
+  min-height: 100vh;
+  font-family: var(--font-sans), 'Work Sans', sans-serif;
+}
+
+/* ===== Üst Navigasyon Barı ===== */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 12px 16px;
+  width: 100%;
+  margin-bottom: 20px;
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.navLeft {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.brand {
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--kagit);
+  letter-spacing: 0.5px;
+}
+
+.navRight {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.userProfile {
+  font-size: 14px;
+  color: var(--kagit-dim);
+}
+
+.logoutButton {
+  background-color: transparent;
+  color: var(--kor-red);
+  border: 1px solid var(--hairline);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.logoutButton:hover {
+  background-color: rgba(239, 68, 68, 0.1);
+}
+
+.navLink,
+.navLinkActive {
+  background-color: transparent;
+  border: 1px solid transparent;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+.navLink {
+  color: var(--kagit-dim);
+}
+.navLink:hover {
+  color: var(--kagit);
+  background-color: rgba(58, 50, 38, 0.3);
+}
+.navLinkActive {
+  background-color: var(--hairline);
+  color: var(--bakir);
+  border-color: var(--hairline);
+}
+
+/* ===== Sayfa İçerik Başlığı ===== */
+.contentHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: bold;
+  margin: 0;
+  color: var(--kagit);
+}
+
+.counterBadge {
+  background-color: var(--duman);
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--hairline);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 14px;
+  color: var(--kagit-dim);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+/* ===== Sipariş / Kart Tasarımları ===== */
+.orderCard {
+  background-color: var(--duman);
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.orderCard:hover {
+  border-color: rgba(185, 134, 63, 0.4);
+}
+
+.cardHeader {
+  padding: 12px 16px;
+  background-color: rgba(58, 50, 38, 0.5);
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tableNo {
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--kagit);
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.time {
+  font-size: 13px;
+  color: var(--kagit-dim);
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.cardBody {
+  padding: 16px;
+  flex-grow: 1;
+}
+
+/* Durum rozetleri: tek base class + modifier */
+.statusBadge {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: bold;
+  display: inline-block;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+.statusBadge--new {
+  background-color: var(--kor-red);
+  color: #fff;
+}
+.statusBadge--preparing {
+  background-color: var(--warning);
+  color: var(--is);
+}
+.statusBadge--ready {
+  background-color: var(--success);
+  color: #fff;
+}
+
+.itemList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.itemRow {
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px dashed var(--hairline);
+}
+.itemRow:last-child {
+  margin-bottom: 0;
+  border-bottom: none;
+}
+
+.itemInfo {
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+  color: var(--kagit);
+}
+
+.itemQuantity {
+  color: var(--bakir);
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: bold;
+}
+
+.itemNote {
+  font-size: 13px;
+  color: var(--kor-red);
+  margin-top: 4px;
+  font-style: italic;
+}
+
+.cardFooter {
+  padding: 12px 16px;
+  border-top: 1px solid var(--hairline);
+  background-color: rgba(34, 29, 22, 0.4);
+}
+
+/* Aksiyon butonları: tek base class + modifier */
+.actionButton,
+.actionButtonPreparing,
+.actionButtonReady,
+.actionButtonComplete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-family: var(--font-sans), 'Work Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(31, 26, 22, 0.14);
+  transition: transform 0.12s ease, filter 0.15s ease, box-shadow 0.15s ease;
+}
+.actionButton:hover,
+.actionButtonPreparing:hover,
+.actionButtonReady:hover,
+.actionButtonComplete:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+.actionButton:disabled,
+.actionButtonPreparing:disabled,
+.actionButtonReady:disabled,
+.actionButtonComplete:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  filter: none;
+  transform: none;
+}
+.actionButton--preparing,
+.actionButtonPreparing {
+  background: linear-gradient(135deg, #D97706 0%, #B45309 100%);
+  color: #ffffff;
+  border-color: #92400E;
+}
+.actionButton--ready,
+.actionButtonReady {
+  background: linear-gradient(135deg, #3F6A34 0%, #2E5025 100%);
+  color: #ffffff;
+  border-color: #25401D;
+}
+.actionButton--complete,
+.actionButtonComplete {
+  background: linear-gradient(135deg, #1D4ED8 0%, #1E40AF 100%);
+  color: #ffffff;
+  border-color: #1E3A8A;
+}
+
+/* ===== Stok & Kategori Öğeleri ===== */
+.stockBadge {
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: bold;
+}
+.stockBadge--critical {
+  background-color: rgba(239, 68, 68, 0.2);
+  color: var(--kor-red);
+  border: 1px solid var(--kor-red);
+}
+.stockBadge--normal {
+  background-color: rgba(108, 127, 68, 0.2);
+  color: var(--success);
+  border: 1px solid var(--success);
+}
+
+.stockDecreaseBtn,
+.stockIncreaseBtn {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s ease, filter 0.2s ease;
+}
+.stockDecreaseBtn {
+  background-color: rgba(239, 68, 68, 0.15);
+  color: var(--kor-red);
+  border: 1px solid var(--kor-red);
+}
+.stockDecreaseBtn:hover {
+  background-color: rgba(239, 68, 68, 0.3);
+}
+.stockIncreaseBtn {
+  background-color: var(--bakir);
+  color: var(--is);
+  border: none;
+}
+.stockIncreaseBtn:hover {
+  filter: brightness(1.1);
+}
+
+.categoryFilterContainer {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.categoryBtn {
+  background-color: var(--duman);
+  color: var(--kagit-dim);
+  border: 1px solid var(--hairline);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+.categoryBtn:hover {
+  border-color: var(--bakir);
+  color: var(--kagit);
+}
+.categoryBtn--active {
+  background-color: var(--bakir);
+  color: var(--is);
+  border-color: var(--bakir);
+  font-weight: bold;
+}
+
+.categoryTag {
+  font-size: 11px;
+  color: var(--kagit-dim);
+  margin-top: 2px;
+}
+
+.addStockButton {
+  background-color: var(--bakir);
+  color: var(--is);
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+.addStockButton:hover {
+  filter: brightness(1.1);
+}
+
+.deleteIconBtn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 4px;
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+.deleteIconBtn:hover {
+  opacity: 1;
+}
+
+/* ===== Modal Stilleri ===== */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.modalContent {
+  background-color: var(--is);
+  border: 1px solid var(--hairline);
+  padding: 24px;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+.modalTitle {
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--kagit);
+  margin-bottom: 20px;
+}
+
+.modalForm {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.formGroup label {
+  font-size: 13px;
+  color: var(--kagit-dim);
+}
+
+.formInput,
+.formSelect {
+  background-color: var(--duman);
+  border: 1px solid var(--hairline);
+  color: var(--kagit);
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  width: 100%;
+}
+.formInput:focus,
+.formSelect:focus {
+  border-color: var(--bakir);
+}
+
+.formRow {
+  display: flex;
+  gap: 12px;
+}
+.formRow .formGroup {
+  flex: 1;
+}
+
+.modalActions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.modalCancelBtn {
+  flex: 1;
+  background-color: transparent;
+  color: var(--kagit-dim);
+  border: 1px solid var(--hairline);
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.modalCancelBtn:hover {
+  background-color: rgba(58, 50, 38, 0.2);
+}
+
+.modalSubmitBtn {
+  flex: 1;
+  background-color: var(--bakir);
+  color: var(--is);
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+.modalSubmitBtn:hover {
+  filter: brightness(1.1);
+}
+/* =========================================
+   MOBİL UYUMLULUK VE RESPONSİVE KURALLARI
+   ========================================= */
+
+@media screen and (max-width: 768px) {
+  /* Genel konteyner iç boşluklarını mobilde daraltıyoruz */
+  .container {
+    padding: 14px;
+  }
+
+  /* Navbar yapısını mobilde alt alta ve düzenli hale getiriyoruz */
+  .navbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    border-radius: 8px;
+  }
+
+  .navLeft {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+  }
+
+  /* Navigasyon linklerini mobilde tam genişlik yapıyoruz ki kolay dokunulsun */
+  .navLink,
+  .navLinkActive {
+    width: 100%;
+    text-align: left;
+  }
+
+  .navRight {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--hairline);
+    padding-top: 10px;
+    width: 100%;
+  }
+
+  /* Başlık ve sayaç rozetini mobilde alt alta veya esnek hizalıyoruz */
+  .contentHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .counterBadge {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* Grid yapısını telefonda tek sütuna düşürerek taşmaları önlüyoruz */
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  /* Modal pencerelerini mobilde kenarlardan boşluk bırakarak tam oturtturuyoruz */
+  .modalContent {
+    margin: 16px;
+    max-width: calc(100% - 32px);
+    padding: 18px;
+  }
+
+  /* Form satırlarını mobilde dikey akışa çeviriyoruz */
+  .formRow {
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+
+/* Çok küçük ekranlı telefonlar için (max 480px) ekstra önlemler */
+@media screen and (max-width: 480px) {
+  .title {
+    font-size: 20px;
+  }
+  
+  .orderCard {
+    border-radius: 8px;
+  }
+}
+/* =========================================
+   HAMBURGER MENÜ VE GÜNCELLENMİŞ MOBİL KURALLARI
+   ========================================= */
+
+/* Normal masaüstü görünümünde hamburger buton gizli */
+.hamburgerBtn {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--hairline);
+  color: var(--kagit);
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+/* Mobil ekranlar için yapılandırma (max 768px) */
+@media screen and (max-width: 768px) {
+  .container {
+    padding: 14px;
+  }
+
+  .hamburgerBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Navbar ana kapsayıcısı */
+  .navbar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    border-radius: 8px;
+  }
+
+  /* Üst satır: Marka ve Hamburger buton yan yana */
+  .navTopRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+
+  /* Açılıp kapanabilen menü alanı (başlangıçta gizli) */
+  .navCollapse {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--hairline);
+  }
+
+  /* Menü açıldığında aktif olacak sınıf */
+  .navCollapseOpen {
+    display: flex;
+  }
+
+  .navLeft {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .navLink,
+  .navLinkActive {
+    width: 100%;
+    text-align: left;
+  }
+
+  .navRight {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--hairline);
+    padding-top: 10px;
+    width: 100%;
+  }
+
+  .contentHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .counterBadge {
+    width: 100%;
+    text-align: center;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .modalContent {
+    margin: 16px;
+    max-width: calc(100% - 32px);
+    padding: 18px;
+  }
+
+  .formRow {
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .title {
+    font-size: 20px;
+  }
+  
+  .orderCard {
+    border-radius: 8px;
+  }
+}
+
+
+/* ===== Mutfak Fişi (Adisyon / KDS Ticket) ===== */
+.ticketGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.ticket {
+  position: relative;
+  background-color: #FFFCF5;
+  color: #1F1A16;
+  border: 1px solid #DDD2BE;
+  border-top: 5px solid var(--ember);
+  border-radius: 6px;
+  padding: 14px 14px 12px;
+  box-shadow: 0 6px 16px rgba(31, 26, 22, 0.08);
+  font-family: var(--font-mono), "IBM Plex Mono", monospace;
+}
+
+.ticketPreparing {
+  border-top-color: var(--amber);
+}
+
+.ticketReady {
+  border-top-color: var(--olive);
+}
+
+.ticketHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1.5px dashed #CFC2AB;
+}
+
+.ticketTable {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1F1A16;
+}
+
+.ticketNumber {
+  font-size: 11px;
+  color: #7A6E5E;
+  display: block;
+  margin-top: 2px;
+}
+
+.ticketTime {
+  font-size: 12px;
+  font-weight: 600;
+  color: #5E5246;
+  background-color: #F3ECE1;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.ticketStatusRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px dashed #DFD4C0;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ticketItems {
+  list-style: none;
+  margin: 0;
+  padding: 8px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ticketItem {
+  padding-bottom: 6px;
+  border-bottom: 1px dotted #E6DDD0;
+}
+
+.ticketItem:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.ticketItemRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.ticketQty {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ember);
+  background-color: var(--ember-soft);
+  padding: 1px 7px;
+  border-radius: 4px;
+}
+
+.ticketNote {
+  margin-top: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #9A3412;
+  background-color: #FEF3C7;
+  border-left: 3px solid #D97706;
+  padding: 3px 7px;
+  border-radius: 3px;
+}
+
+.ticketFooter {
+  padding-top: 10px;
+  border-top: 1.5px dashed #CFC2AB;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ===== Kompakt Stok Defteri ===== */
+.stockToolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.stockSummaryPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stockPill {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.stockPillCritical {
+  background-color: var(--danger-soft);
+  border-color: rgba(185, 28, 28, 0.25);
+  color: var(--danger);
+}
+
+.stockSearchInput {
+  padding: 8px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 13px;
+  min-width: 210px;
+}
+
+.stockListWrap {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.stockRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.stockRow:last-child {
+  border-bottom: none;
+}
+
+.stockRowCritical {
+  background-color: #FEF7F6;
+}
+
+.stockMain {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 170px;
+  flex: 1;
+}
+
+.stockName {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.stockMeta {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.stockQtyCell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stockQtyValue {
+  font-family: var(--font-mono), monospace;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+  background-color: var(--bg-surface-soft);
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+
+.stockActionsCell {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.compactBtn {
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface-soft);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.compactBtnPlus {
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1px solid rgba(63, 106, 52, 0.3);
+  background-color: var(--olive-soft);
+  color: var(--olive);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.compactBtnDanger {
+  padding: 5px 9px;
+  border-radius: 7px;
+  border: 1px solid rgba(185, 28, 28, 0.25);
+  background-color: var(--danger-soft);
+  color: var(--danger);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ===== Kompakt Fiziki Sayım Cetveli ===== */
+.countSheet {
+  max-width: 860px;
+  margin: 0 auto;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.countRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.countRow:last-child {
+  border-bottom: none;
+}
+
+.countInputWrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.countInput {
+  width: 110px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-mono), monospace;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.countDiff {
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  font-weight: 700;
+  min-width: 105px;
+}
+
+/* ===== Reçete Alerjen Etiketleri ===== */
+.allergenGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 16px;
+}
+
+.allergenChip {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface-soft);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.allergenChipActive {
+  background-color: var(--amber-soft);
+  border-color: var(--amber);
+  color: #92400E;
+}
+
+.allergenWarningBar {
+  margin-top: 10px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background-color: #FEF3C7;
+  border: 1px solid #F59E0B;
+  color: #92400E;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.allergenTag {
+  background-color: #FFFFFF;
+  border: 1px solid #F59E0B;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+}

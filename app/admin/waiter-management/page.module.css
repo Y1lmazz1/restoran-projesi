@@ -1,0 +1,468 @@
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 20px 16px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  color: var(--text-primary);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.addTriggerBtn {
+  background: linear-gradient(135deg, var(--ember) 0%, var(--ember-dark) 100%);
+  color: #ffffff;
+  border: 1px solid var(--ember);
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 9px 16px;
+  box-shadow: var(--shadow-ember);
+}
+
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background-color: rgba(31, 26, 22, 0.45);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modalCard {
+  width: 100%;
+  max-width: 440px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-top: 4px solid var(--ember);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: var(--shadow-md);
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.closeBtn {
+  padding: 4px 10px;
+  font-size: 18px;
+  line-height: 1;
+  background-color: var(--bg-surface-soft);
+  border: 1px solid var(--border-subtle);
+}
+
+.modalActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.titleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.title {
+  font-family: var(--font-display), "Fraunces", serif;
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.subtitle {
+  margin: 6px 0 0 0;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+}
+
+/* Özet KPI Şeridi */
+.kpiGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (min-width: 640px) {
+  .kpiGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.kpiCard {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: var(--shadow-sm);
+}
+
+.kpiLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.kpiValue,
+.kpiValueOlive,
+.kpiValueAmber {
+  font-family: var(--font-display), "Fraunces", serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.kpiValueOlive {
+  color: var(--olive);
+}
+
+.kpiValueAmber {
+  color: var(--amber);
+}
+
+/* Ana İki Sütun */
+.layoutGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+@media (min-width: 860px) {
+  .layoutGrid {
+    grid-template-columns: 330px 1fr;
+  }
+}
+
+/* Form Kartı */
+.formCard {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--ember);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.cardTitle {
+  font-family: var(--font-display), "Fraunces", serif;
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0 0 14px 0;
+  color: var(--text-primary);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.twoFields {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 10px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.input,
+.select,
+.monoInput {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-size: 13.5px;
+  outline: none;
+}
+
+.monoInput {
+  font-family: var(--font-mono), monospace;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 2px;
+}
+
+.input:focus,
+.select:focus,
+.monoInput:focus {
+  border-color: var(--ember);
+  background-color: var(--bg-surface);
+}
+
+.submitBtn {
+  background: linear-gradient(135deg, var(--ember) 0%, var(--ember-dark) 100%);
+  color: #ffffff;
+  border: 1px solid var(--ember);
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 10px 16px;
+  box-shadow: var(--shadow-ember);
+}
+
+/* Liste & Filtre */
+.listSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.filterBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.rolePills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pill {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.pillActive {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--ember);
+  background: linear-gradient(135deg, var(--ember) 0%, var(--ember-dark) 100%);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.searchInput {
+  padding: 8px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 13px;
+  min-width: 190px;
+}
+
+.staffList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.staffCard {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.staffTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.staffIdentity {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--ember-soft) 0%, var(--copper-soft) 100%);
+  border: 1px solid var(--border-strong);
+  color: var(--ember);
+  font-family: var(--font-display), "Fraunces", serif;
+  font-size: 17px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.nameRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.staffName {
+  font-size: 15px;
+  color: var(--text-primary);
+}
+
+.roleBadge {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--copper);
+  background-color: var(--copper-soft);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.staffMeta {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.statusGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.statusBtn {
+  padding: 4px 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-page);
+  color: var(--text-muted);
+}
+
+.statusAktif {
+  background-color: var(--olive-soft);
+  border-color: rgba(63, 106, 52, 0.35);
+  color: var(--olive);
+  font-weight: 700;
+}
+
+.statusMola {
+  background-color: var(--amber-soft);
+  border-color: rgba(180, 83, 9, 0.35);
+  color: var(--amber);
+  font-weight: 700;
+}
+
+.statusIzinli {
+  background-color: var(--danger-soft);
+  border-color: rgba(185, 28, 28, 0.3);
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.staffBottom {
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.staffDetails {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.detailChip {
+  font-family: var(--font-mono), monospace;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  background-color: var(--bg-surface-soft);
+  padding: 4px 9px;
+  border-radius: 8px;
+}
+
+.pinBtn {
+  font-family: var(--font-mono), monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+}
+
+.staffActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.actionBtn {
+  padding: 5px 10px;
+  font-size: 12px;
+  background-color: var(--bg-surface-soft);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+}
+
+.deleteBtn {
+  padding: 5px 10px;
+  font-size: 12px;
+  background-color: var(--danger-soft);
+  color: var(--danger);
+  border: 1px solid rgba(185, 28, 28, 0.25);
+}
+
+.emptyState {
+  padding: 28px 16px;
+  text-align: center;
+  background-color: var(--bg-surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: 14px;
+  color: var(--text-muted);
+  font-size: 13.5px;
+}

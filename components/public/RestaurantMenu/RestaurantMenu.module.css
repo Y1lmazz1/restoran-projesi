@@ -1,0 +1,442 @@
+.bookWrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* Kitap Ayracı Sekmeleri (Üstten dışarı taşan sekmeler) */
+.bookmarkTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 10px;
+  margin-bottom: -1px;
+  z-index: 3;
+}
+
+.bookmarkTab {
+  padding: 7px 12px;
+  border-radius: 10px 10px 0 0;
+  border: 1px solid #D3C3AA;
+  border-bottom: none;
+  background-color: #EFE5D5;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 700;
+  box-shadow: none;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.bookmarkTab:hover {
+  background-color: #F7EFE2;
+  transform: translateY(-2px);
+}
+
+.bookmarkTabActive {
+  background: linear-gradient(135deg, var(--ember) 0%, var(--ember-dark) 100%);
+  color: #ffffff;
+  border-color: var(--ember);
+  transform: translateY(-2px);
+}
+
+.bookmarkNo {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  opacity: 0.85;
+}
+
+/* Ciltli Menü Kitabı Gövdesi */
+.boundBook {
+  display: flex;
+  align-items: stretch;
+  background: linear-gradient(135deg, #6E331B 0%, #4E2211 100%);
+  border: 2px solid #3C190B;
+  border-radius: 6px 16px 16px 6px;
+  padding: 8px 10px 10px 0;
+  box-shadow:
+    4px 4px 0 #F5EFE4,
+    6px 6px 0 #D8C9B1,
+    8px 8px 0 #EFE7D8,
+    0 18px 34px rgba(31, 26, 22, 0.22);
+  position: relative;
+}
+
+/* Sol Cilt Sırtı */
+.bookSpine {
+  width: 24px;
+  flex-shrink: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(0, 0, 0, 0.25) 45%,
+    rgba(255, 255, 255, 0.06) 100%
+  );
+  border-right: 1px solid rgba(255, 220, 180, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 0;
+}
+
+@media (min-width: 640px) {
+  .bookSpine {
+    width: 34px;
+  }
+}
+
+.spineBrand {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: rgba(247, 226, 189, 0.8);
+  white-space: nowrap;
+}
+
+/* 3D Sayfa Sahnesi */
+.pageStage {
+  flex: 1;
+  min-width: 0;
+  perspective: 1600px;
+}
+
+.menuPage {
+  background:
+    radial-gradient(circle at top right, rgba(168, 111, 40, 0.06), transparent 45%),
+    linear-gradient(90deg, #EFE5D5 0%, #FCF8EF 4%, #FFFCF6 96%, #F3EAD9 100%);
+  border-radius: 3px 12px 12px 3px;
+  border: 1px solid #D9CBB5;
+  padding: 10px;
+  transform-origin: left center;
+  box-shadow: inset 8px 0 18px rgba(78, 34, 17, 0.08);
+}
+
+@media (min-width: 640px) {
+  .menuPage {
+    padding: 14px;
+  }
+}
+
+/* Sayfa Çevirme Animasyonları */
+.pageFlipForward {
+  animation: flipForward 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pageFlipBackward {
+  animation: flipBackward 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes flipForward {
+  0% {
+    opacity: 0.45;
+    transform: rotateY(-24deg) scale(0.985);
+    box-shadow: inset 24px 0 36px rgba(78, 34, 17, 0.22);
+  }
+  100% {
+    opacity: 1;
+    transform: rotateY(0deg) scale(1);
+    box-shadow: inset 8px 0 18px rgba(78, 34, 17, 0.08);
+  }
+}
+
+@keyframes flipBackward {
+  0% {
+    opacity: 0.45;
+    transform: rotateY(20deg) scale(0.985);
+    box-shadow: inset -20px 0 32px rgba(78, 34, 17, 0.18);
+  }
+  100% {
+    opacity: 1;
+    transform: rotateY(0deg) scale(1);
+    box-shadow: inset 8px 0 18px rgba(78, 34, 17, 0.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pageFlipForward,
+  .pageFlipBackward {
+    animation: none;
+  }
+}
+
+/* Sayfa İçi Çift Çerçeve */
+.pageInnerFrame {
+  border: 1.5px solid #D6C5AA;
+  outline: 1px solid rgba(168, 111, 40, 0.3);
+  outline-offset: -5px;
+  border-radius: 8px;
+  padding: 14px 12px 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.pageContentArea {
+  min-height: 490px;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 640px) {
+  .pageInnerFrame {
+    padding: 20px 22px 20px;
+  }
+}
+
+.pageTopBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+  border-bottom: 1px dashed #D6C5AA;
+}
+
+.crest {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--copper);
+}
+
+.representativeNote {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.categorySection {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.categoryHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.categoryRule {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #CBB79B, transparent);
+}
+
+.categoryTitleWrap {
+  text-align: center;
+}
+
+.pageNoBadge {
+  display: inline-block;
+  font-family: var(--font-mono), monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--copper);
+  margin-bottom: 2px;
+}
+
+.categoryTitle {
+  font-family: var(--font-display), "Fraunces", serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.categorySub {
+  margin: 3px 0 0 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.dishList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.dishRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 11px 4px;
+  border-bottom: 1px dashed #E5D9C6;
+}
+
+.dishRow:last-child {
+  border-bottom: none;
+}
+
+.thumb {
+  flex-shrink: 0;
+  width: 68px;
+  height: 68px;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: var(--bg-surface-soft);
+  border: 2px solid #E5D9C6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.thumbImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.thumbFallback {
+  font-size: 24px;
+}
+
+.dishBody {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dishTopLine {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.dishName {
+  font-family: var(--font-display), "Fraunces", serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.featuredTag {
+  font-family: var(--font-sans), sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ember);
+  background-color: var(--ember-soft);
+  border: 1px solid rgba(196, 71, 32, 0.22);
+  padding: 1px 7px;
+  border-radius: 999px;
+}
+
+.dottedLeader {
+  flex: 1;
+  min-width: 16px;
+  border-bottom: 1.5px dotted #C6B49A;
+  transform: translateY(-3px);
+}
+
+.dishPrice {
+  flex-shrink: 0;
+  font-family: var(--font-mono), monospace;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--ember);
+}
+
+.dishDesc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.42;
+  color: var(--text-secondary);
+}
+
+.dishMetaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-top: 2px;
+}
+
+.weightTag {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--copper);
+  background-color: var(--copper-soft);
+  padding: 1px 7px;
+  border-radius: 999px;
+}
+
+.allergenNote {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #92400E;
+  background-color: #FEF3C7;
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+
+.pageFooter {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px dashed #D6C5AA;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pageCounter {
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--copper);
+}
+
+.flipBtn {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  font-size: 13px;
+  padding: 8px 13px;
+}
+
+.flipBtnPrimary {
+  background: linear-gradient(135deg, var(--ember) 0%, var(--ember-dark) 100%);
+  color: #ffffff;
+  border: 1px solid var(--ember);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 14px;
+  box-shadow: var(--shadow-ember);
+}
+
+.emptyState {
+  text-align: center;
+  padding: 28px 12px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.resetBtn {
+  margin-top: 8px;
+  background-color: var(--ember-soft);
+  color: var(--ember);
+  border: 1px solid rgba(196, 71, 32, 0.28);
+}
